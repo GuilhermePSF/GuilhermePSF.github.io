@@ -2,8 +2,12 @@
   "name": "portfolio",
   "private": true,
   "scripts": {
-    "build": "tailwindcss -i input.css -o style.css --minify",
-    "dev": "tailwindcss -i input.css -o style.css --watch"
+    "build": "bun run build:data && tailwindcss -i input.css -o style.css --minify",
+    "build:data": "python3 -c \"import json; open('data.js','w').write('window.__SITE_DATA__ = ' + json.dumps(json.load(open('data.json')), indent=2) + ';\\n')\"",
+    "dev": "tailwindcss -i input.css -o style.css --watch",
+    "cv": "typst compile --font-path cv/fonts cv/main.typ cv.pdf",
+    "cv:ai": "typst compile --font-path cv/fonts --input target=systems-ai cv/main.typ cv-systems-ai.pdf",
+    "cv:net": "typst compile --font-path cv/fonts --input target=networking cv/main.typ cv-networking.pdf"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
