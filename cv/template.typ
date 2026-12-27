@@ -13,7 +13,7 @@
   )
 
   set text(
-    font: "TeX Gyre Heros",
+    font: "Atkinson Hyperlegible Next",
     size: 8.9pt,
     fill: accent-color,
     lang: "en",

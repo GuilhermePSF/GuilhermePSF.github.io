@@ -7,7 +7,7 @@ Modular 1-page A4 resume built with Typst.
 - `main.typ`: Entrypoint with preset selection (`target`) and optional `project-override`
 - `data.typ`: Single source of truth for profile, experience, leadership, selectable project catalog, and skills presets
 - `template.typ`: Clean layout and reusable components (`cv-header`, `experience-entry`, `project-entry`, `education-entry`, `skills-block`)
-- `fonts/`: Bundled `TeX Gyre Heros` (GUST Font License) Regular, Bold, Italic, and Bold Italic OTF files
+- `fonts/`: Bundled `Atkinson Hyperlegible Next` (SIL OFL) Regular, Bold, Italic, and Bold Italic TTF files
 
 ## Build
 
