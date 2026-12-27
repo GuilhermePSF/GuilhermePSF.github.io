@@ -187,15 +187,16 @@ window.__SITE_DATA__ = {
     }
   ],
   "currently": [
-    "polishing nes-recomp (6502 static recompiler) and p2p (Go WebRTC tunnel)",
-    "learning modern OpenGL, shaders, and graphics basics",
-    "daily-driving NixOS (with an open nixpkgs PR)",
-    "digging into custom network protocols, compilers, and low-level performance"
+    "polishing nes-recomp (6502 static recompiler) and learning more about emulation and recompilation",
+    "making small games and messing with rendering pipelines",
+    "learning modern OpenGL, GLSL shaders, and computer graphics math",
+    "daily-driving NixOS (with an open nixpkgs PR)"
   ],
   "goals": [
-    "Publish and maintain more open-source systems projects",
-    "Explore custom network protocols and cryptography",
-    "Build deeper graphics and game engine tools in C, C++, and Rust",
-    "Write more functional code alongside systems work"
+    "Finish a small playable game or 2D/3D engine from scratch",
+    "Go deeper into graphics programming (shaders, rasterizers, maybe Vulkan or wgpu)",
+    "Write a low-level tool that is genuinely useful to non-technical people",
+    "Write more functional code alongside systems work",
+    "Keep digging into emulators, compilers, and low-level tooling"
   ]
 };
