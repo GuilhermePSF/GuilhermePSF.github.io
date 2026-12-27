@@ -32,7 +32,7 @@
     marker: text(fill: muted-color)[•],
     indent: 0.45em,
     body-indent: 0.45em,
-    spacing: 0.62em,
+    spacing: 0.68em,
   )
 
   show heading.where(level: 2): it => block(
@@ -55,79 +55,93 @@
 #let cv-header(profile) = {
   stack(
     dir: ttb,
-    spacing: 0.38em,
-    grid(
-      columns: (1fr, auto),
-      align: (left + bottom, right + bottom),
-      text(size: 20.5pt, weight: "bold", tracking: 0.015em, fill: accent-color)[#upper(profile.name)],
-      text(size: 9.1pt, weight: "bold", tracking: 0.055em, fill: muted-color)[#upper(profile.location)],
-    ),
+    spacing: 0.65em,
+    box(width: 100%)[
+      #text(size: 20.5pt, weight: "bold", tracking: 0.015em, fill: accent-color, top-edge: "cap-height", bottom-edge: "baseline")[#upper(profile.name)]
+      #h(1fr)
+      #text(size: 9.1pt, weight: "bold", tracking: 0.055em, fill: muted-color, top-edge: "cap-height", bottom-edge: "baseline")[#upper(profile.location)]
+    ],
     {
       set text(size: 8.2pt, fill: muted-color)
-      let items = (
-        profile.phone,
-        link("mailto:" + profile.email)[#profile.email],
-        link(profile.linkedin-url)[#profile.linkedin-label],
-        link(profile.github-url)[#profile.github-label],
-        link(profile.portfolio-url)[#profile.portfolio-label],
-      )
-      items.join([ #text(fill: rgb("#aaaaaa"))[|] ])
+      let sep = [#h(1fr)#text(fill: rgb("#bbbbbb"))[|]#h(1fr)]
+      box(width: 100%)[
+        #profile.phone#sep#link("mailto:" + profile.email)[#profile.email]#sep#link(profile.linkedin-url)[#profile.linkedin-label]#sep#link(profile.github-url)[#profile.github-label]#sep#link(profile.portfolio-url)[#profile.portfolio-label]
+      ]
     },
   )
   v(0.25em)
 }
 
 #let experience-entry(item) = {
-  block(width: 100%, breakable: false, below: 1.0em)[
-    #grid(
+  let header = stack(
+    dir: ttb,
+    spacing: 0.38em,
+    grid(
       columns: (1fr, auto),
       column-gutter: 0.8em,
-      row-gutter: 0.28em,
-      align: (left + bottom, right + bottom),
-      text(size: 9.4pt, weight: "bold", fill: accent-color)[#item.role],
+      align: (left + horizon, right + horizon),
+      text(size: 9.5pt, weight: "bold", fill: accent-color)[#item.role],
       text(size: 8.2pt, fill: muted-color)[#item.date],
-      text(size: 8.6pt, style: "italic", fill: muted-color)[#item.org],
-      text(size: 8pt, fill: muted-color)[#item.at("meta", default: "")],
-    )
+    ),
+    grid(
+      columns: (1fr, auto),
+      column-gutter: 0.8em,
+      align: (left + horizon, right + horizon),
+      text(size: 8.7pt, style: "italic", fill: rgb("#333333"))[#item.org],
+      text(size: 8.1pt, fill: muted-color)[#item.at("meta", default: "")],
+    ),
+  )
+  block(width: 100%, breakable: false, below: 1.1em)[
     #if item.bullets.len() > 0 {
-      v(0.42em)
-      list(..item.bullets)
+      stack(dir: ttb, spacing: 0.72em, header, list(..item.bullets))
+    } else {
+      header
     }
   ]
 }
 
 #let education-entry(item) = {
-  block(width: 100%, breakable: false, below: 0.55em)[
-    #grid(
-      columns: (1fr, auto),
-      row-gutter: 0.26em,
-      align: (left + bottom, right + bottom),
-      text(size: 9.4pt, weight: "bold", fill: accent-color)[#item.degree],
-      text(size: 8.2pt, fill: muted-color)[#item.date],
-      text(size: 8.6pt, style: "italic", fill: muted-color)[#item.institution],
-      "",
+  block(width: 100%, breakable: false, below: 0.5em)[
+    #stack(
+      dir: ttb,
+      spacing: 0.32em,
+      grid(
+        columns: (1fr, auto),
+        column-gutter: 0.8em,
+        align: (left + horizon, right + horizon),
+        text(size: 9.5pt, weight: "bold", fill: accent-color)[#item.degree],
+        text(size: 8.2pt, fill: muted-color)[#item.date],
+      ),
+      text(size: 8.7pt, style: "italic", fill: rgb("#333333"))[#item.institution],
     )
   ]
 }
 
 #let project-entry(item) = {
-  block(width: 100%, breakable: false, below: 1.0em)[
-    #grid(
-      columns: (1fr, auto),
-      column-gutter: 0.8em,
-      align: (left + bottom, right + bottom),
-      [
-        #text(size: 9.3pt, weight: "bold", fill: accent-color)[#item.title]
-        #if item.at("badge", default: none) != none {
-          [ ]
-          text(size: 8.1pt, weight: "bold", fill: muted-color)[(#item.badge)]
-        }
-        #text(size: 8pt, fill: muted-color)[ #h(0.35em)|#h(0.35em) #item.stack]
-      ],
-      link(item.url)[#underline(offset: 2pt, stroke: 0.5pt + muted-color)[#text(size: 8pt, fill: link-color)[GitHub]]],
+  block(width: 100%, breakable: false, below: 1.1em)[
+    #stack(
+      dir: ttb,
+      spacing: 0.72em,
+      grid(
+        columns: (1fr, auto),
+        column-gutter: 0.8em,
+        align: (left + horizon, right + horizon),
+        [
+          #text(size: 9.3pt, weight: "bold", fill: accent-color)[#item.title]
+          #if item.at("badge", default: none) != none {
+            [ ]
+            text(size: 8.1pt, weight: "bold", fill: muted-color)[(#item.badge)]
+          }
+          #text(size: 8pt, fill: muted-color)[ #h(0.35em)|#h(0.35em) #item.stack]
+        ],
+        if item.at("private", default: false) or item.at("url", default: none) == none {
+          text(size: 8pt, style: "italic", fill: muted-color)[Private]
+        } else {
+          link(item.url)[#underline(offset: 2pt, stroke: 0.5pt + muted-color)[#text(size: 8pt, fill: link-color)[GitHub]]]
+        },
+      ),
+      list(..item.bullets),
     )
-    #v(0.38em)
-    #list(..item.bullets)
   ]
 }
 

@@ -76,7 +76,7 @@ window.__SITE_DATA__ = {
       "company": "CeSIUM & SEI 2027",
       "date": "Feb 2025 - Present",
       "featured": true,
-      "desc": "Promoted from Tech Collaborator (Feb - Sep 2025) to Co-Director (Oct 2025 - Oct 2026) and Director (Oct 2026 - Present) for an 800+ student community. Also on the SEI 2027 Sponsors Team (800+ participants). Contributed to campus OSS (Pombo / Atlas & Astra, Safira, Atomic) and mentored at BugsByte.",
+      "desc": "Promoted from Tech Collaborator (Feb - Sep 2025) to Co-Director (Oct 2025 - Oct 2026) and Director (Oct 2026 - Present) for an 800+ student community. Also on the SEI 2027 Sponsors Team (800+ participants). Contributed to open-source campus tools (Pombo, Safira, Atomic) and mentored at BugsByte.",
       "stack": "Elixir, Phoenix LiveView, Next.js, PostgreSQL, Docker"
     },
     {
@@ -84,34 +84,35 @@ window.__SITE_DATA__ = {
       "company": "CoderDojo Braga",
       "date": "Sep 2024 - Sep 2026",
       "featured": true,
-      "desc": "Led the association as Champion (equivalent to president) for the 2025-2026 term, coordinating 80+ volunteers across 11 regular sessions for 150+ children, plus joint sessions with gNRation and Oficina de S. Jos\u00e9. Co-organized CoderCamp, a week-long summer camp for 30 participants and 50 mentors."
+      "desc": "Led the association as Champion (equivalent to president) for the 2025-2026 term, coordinating 80+ volunteers across 11 regular sessions for 150+ different children, plus joint sessions with gNRation and Oficina de S. Jos\u00e9. Co-organized CoderCamp, a week-long summer camp for 30 participants and 50 mentors, developing and overseeing its educational material."
     },
     {
       "title": "Technology Team (Pearl)",
       "company": "ENEI 2026",
       "date": "Oct 2025 - Apr 2026",
-      "featured": false,
-      "desc": "Co-built the official ENEI event platform for 550+ attendees with workshop sign-ups, activity tickets, and mobile views.",
+      "featured": true,
+      "desc": "Co-built Pearl, the official platform for Portugal's National Meeting of Informatics Students (550+ attendees), with workshop sign-ups, activity tickets, and mobile views.",
       "stack": "Elixir, Phoenix LiveView, PostgreSQL, Docker"
     },
     {
-      "title": "Frontend Web Developer (Intern)",
+      "title": "Web Developer (Intern)",
       "company": "Yari Labs (Yari Flow)",
       "date": "Jun 2025 - Jul 2025",
       "featured": true,
-      "desc": "Built an embeddable Shopify vendor dashboard in a team of 5 frontend developers (17 interns total). Wrote a diff-based polling sync layer to cut payloads and kept the UI responsive with lazy loading and Pinia state.",
-      "stack": "Vue.js, TypeScript, Pinia"
+      "desc": "Built an embeddable Shopify vendor dashboard in Vue.js and TypeScript inside a team of 5 frontend developers (17 interns total), with a diff-based polling sync layer to reduce payloads and keep live views responsive.",
+      "stack": "Vue.js, TypeScript"
     }
   ],
   "projects": [
     {
       "name": "nes-recomp",
-      "tagline": "Ahead-of-Time Static NES-to-C Recompiler",
+      "tagline": "Static NES-to-C Recompiler",
       "category": "systems",
       "featured": true,
-      "highlight": "6502 to IR to C",
+      "private": true,
+      "highlight": "6502 to Native C",
       "url": "https://github.com/GuilhermePSF/nes-recomp",
-      "desc": "Static recompiler translating iNES/NROM 6502 ROMs through a custom IR into native C via $CC with a small runtime shim and interpreter fallback. Covers official and unofficial opcodes, CPU/PPU/APU state, DMA bookkeeping, and CI checks against nestest.nes golden logs.",
+      "desc": "Ahead-of-time recompiler that translates NES game binaries (6502 machine code) into native C executables with a lightweight runtime and interpreter fallback. Includes full CPU instruction decoding, graphics and audio hardware state, and automated CI checks against standard NES accuracy suites.",
       "stack": "Rust, C, 6502"
     },
     {
@@ -121,28 +122,28 @@ window.__SITE_DATA__ = {
       "featured": true,
       "highlight": "20/20 Grade, SIMD",
       "url": "https://github.com/GuilhermePSF/LI3-FlyData",
-      "desc": "In-memory query engine in C with an ncurses terminal UI for large flight datasets (LI3), graded 20/20 in both phases. Uses SSE SIMD validation, byte-level radix sort, and two-phase pthreads loading. Profiled with Valgrind/Massif and chose buffered I/O over mmap to keep RAM usage lower.",
-      "stack": "C, SSE SIMD, pthreads, GLib"
+      "desc": "In-memory query engine in C with an interactive terminal UI for large flight datasets, earning a perfect 20/20 grade. Accelerated with SIMD vectorization, radix sort, and parallel data loading, and profiled with Valgrind to choose buffered I/O over memory mapping for lower RAM usage.",
+      "stack": "C, SIMD, Multithreading"
     },
     {
       "name": "p2p",
-      "tagline": "TCP-over-WebRTC Tunnel Bridge",
+      "tagline": "Peer-to-Peer TCP Tunnel",
       "category": "systems",
       "featured": true,
-      "highlight": "25-28 ms RTT, No Relay",
+      "highlight": "25-28 ms Latency, No Relay",
       "url": "https://github.com/GuilhermePSF/p2p",
-      "desc": "Pure-Go (CGO_ENABLED=0) peer-to-peer TCP tunnel with CLI and Ebitengine pixel-art GUI in a single binary. Uses per-stream WebRTC DataChannel multiplexing (DTLS/SCTP), TCP_NODELAY, sync.Pool buffers, AES-256-GCM signaling (LAN, WSS, DHT), ICEUDPMux, parallel UPnP IGD mapping with candidate prioritization, and STUN/TURN fallback. Verified across home Wi-Fi to CGNAT mobile data in ~2s at 25-28 ms RTT with no relay (8-13 ms on LAN), gated by golangci-lint, deadcode, and govulncheck CI.",
-      "stack": "Go, WebRTC, DTLS/SCTP, Ebitengine"
+      "desc": "Single-binary Go app (CLI and pixel-art desktop UI) that tunnels local TCP traffic directly between machines over encrypted WebRTC channels, with no relay server or VPN. Uses multiplexed streaming, encrypted peer discovery (LAN, WebSockets, BitTorrent DHT), and automatic UPnP port forwarding. Verified across Wi-Fi to mobile data in ~2s at 25-28 ms latency (8-13 ms on LAN).",
+      "stack": "Go, WebRTC, Ebitengine"
     },
     {
       "name": "oxide-mc",
-      "tagline": "Zero-Dependency Minecraft 1.12.2 Server",
+      "tagline": "Toy Minecraft Server",
       "category": "systems",
       "featured": true,
       "highlight": "Pure Rust std",
       "url": "https://github.com/GuilhermePSF/oxide-mc",
-      "desc": "Minecraft 1.12.2 (Protocol #340) server built strictly on Rust std with zero external crates. Includes a binary wire codec (VarInt/VarLong, Big-Endian framing), connection state machine, dual-stack IPv4/IPv6 sockets, atomic entity IDs, and voxel chunk types.",
-      "stack": "Rust, std::net, TCP"
+      "desc": "Toy Minecraft 1.12.2 server built from scratch in Rust using only the standard library, with zero external dependencies and support for concurrent clients. Implements the binary wire protocol, packet framing, connection lifecycle, and integration tests over raw TCP sockets.",
+      "stack": "Rust, TCP, Networking"
     },
     {
       "name": "Cura",
@@ -181,7 +182,7 @@ window.__SITE_DATA__ = {
       "featured": false,
       "highlight": "800+ Students",
       "url": "https://github.com/cesium",
-      "desc": "Contributed to campus tools for UMinho students (Pombo / Atlas & Astra, Safira, Atomic): RFC 5545 .ics export, CORS setup, i18n preferences, and Tailwind v4 migration.",
+      "desc": "Contributed features and improvements across open-source campus tools (Pombo, Safira, Atomic) used by 800+ students.",
       "stack": "Next.js, TypeScript, Elixir, Docker"
     }
   ],

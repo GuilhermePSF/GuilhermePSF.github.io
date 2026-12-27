@@ -32,4 +32,5 @@ bun run cv:ai
 
 ## Notes
 
+- Set `private: true` on a project in `data.typ` (and `"private": true` in `../data.json`) to render *Private* instead of a link while its repository is private.
 - To pick an exact custom subset of projects, edit `project-override` in `main.typ`.
